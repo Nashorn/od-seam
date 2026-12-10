@@ -293,9 +293,11 @@ Ecmascript6ClassTranspiler.prototype.Build = async function (src, cb) {
         while (reg.test(src)) {
             var match = src.match(reg);
             var ns = match[1];
-            src = src.replace(reg, this.transpile(
+            const importedSource = this.transpile(
                 (window.imported_classes[ns] ? ";" : await this.doImports(match))||""
-            ))
+            );
+            // Imported JavaScript must not interpret $1, $&, $$, etc. as replacement tokens.
+            src = src.replace(reg, () => importedSource);
         } 
     }
     /*if(BUILDCONFIG.Encrypt){

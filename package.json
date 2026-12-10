@@ -1,16 +1,16 @@
 {
   "name": "od-seam",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "arc weld tool",
   "main": "index.js",
   "author": "",
   "license": "ISC",
-  "scripts": {},
+  "scripts": {
+    "test": "node --test"
+  },
   "dependencies": {
     "javascript-obfuscator": "^4.1.1",
-     "terser": "^5.31.6"
+    "terser": "^5.31.6"
   },
-  "devDependencies": {
-     
-  }
+  "devDependencies": {}
 }
